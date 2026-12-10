@@ -1,5 +1,7 @@
 # TEA AMO
 
+> SaaS conversion is in progress. The new tenant-isolated account setup is at `/saas` after applying `20261210230000_saas_foundation.sql`. The existing `/admin`, `/server`, and public cafe website still operate on the original single-cafe schema. Do not onboard paying cafes until the migration and acceptance gates in [docs/saas-architecture.md](docs/saas-architecture.md) are complete.
+
 Cafe operating system for Tea Amo. One Vercel address serves both roles. Supabase is the database.
 
 - `/` public café website for browsing the live menu
