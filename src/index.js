@@ -1,4 +1,5 @@
 import { json, text, redirect, readJson } from './http.js';
+import { handleSaasApi } from './saas.js';
 import { configured, uploadMenuImageObject, deleteMenuImageObject } from './supabase.js';
 import { establish, applySession, homeFor, loginResponse, logoutResponse, requireRole, requestSession } from './session.js';
 import { passwordGrant, rest, rpc, revokeSession } from './supabase.js';
@@ -457,6 +458,7 @@ async function routeRequest(request, env) {
       if (path === '/api/auth/config' && request.method === 'GET') {
         return json({ configured: true, url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY });
       }
+      if (path.startsWith('/api/saas/')) return handleSaasApi(request, env, path);
       if (path === '/api/auth/login' && request.method === 'POST') return login(request, env);
       if (path === '/api/auth/logout' && request.method === 'POST') {
         const session = await establish(request, env);
@@ -497,6 +499,8 @@ async function routeRequest(request, env) {
       if (path.startsWith('/api/admin/')) return handleAdmin(request, env, path);
       if (path.startsWith('/api/server/')) return handleServer(request, env, path);
       if (path.startsWith('/api/staff/')) return json({ error: 'Staff PIN login has been retired. Sign in at /staff/login.' }, 410);
+
+      if (path === '/saas') return serveAsset(env, request, '/saas/index.html');
 
       if (path === '/staff/login' || path === '/login') {
         const session = await establish(request, env);

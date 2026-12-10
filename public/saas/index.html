@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cafe workspace</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #201a16; background: #f7f3ed; }
+    body { margin: 0; }
+    header { background: #34251d; color: white; padding: 1.4rem max(1rem, calc((100vw - 960px)/2)); }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    h1,h2 { margin: .2rem 0 1rem; }
+    .card { background: white; border: 1px solid #e4dcd2; border-radius: 14px; padding: 1.4rem; margin-bottom: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 1rem; }
+    label { display: block; margin: .8rem 0; font-weight: 600; }
+    input { display: block; width: 100%; box-sizing: border-box; padding: .7rem; margin-top: .3rem; border: 1px solid #bcae9f; border-radius: 8px; font: inherit; }
+    button { background: #5b3828; color: white; border: 0; border-radius: 8px; padding: .7rem 1rem; font: inherit; cursor: pointer; }
+    button:hover { background: #794a34; }
+    button.secondary { background: #eee5da; color: #34251d; }
+    [hidden] { display: none !important; }
+    ul { padding-left: 1.3rem; }
+    .muted { color: #685e56; }
+    #message { min-height: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header><strong>Cafe workspace</strong></header>
+  <main>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="auth" class="grid">
+      <form id="signup" class="card">
+        <h1>Create account</h1>
+        <p class="muted">Verify your email before setting up a cafe.</p>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+        <button>Create account</button>
+      </form>
+      <form id="login" class="card">
+        <h2>Sign in</h2>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button>Sign in</button>
+      </form>
+    </section>
+    <form id="onboard" class="card" hidden>
+      <h1>Set up your cafe</h1>
+      <p class="muted">One cafe location per account. You can set tax and receipt details after setup.</p>
+      <label>Cafe name<input name="name" maxlength="120" required></label>
+      <label>Public address<input name="slug" pattern="[a-z][a-z0-9-]{2,47}" placeholder="my-cafe" required></label>
+      <div class="grid">
+        <label>Currency code<input name="currency_code" value="USD" pattern="[A-Z]{3}" maxlength="3" required></label>
+        <label>Locale<input name="locale" value="en" required></label>
+        <label>Timezone<input name="timezone" value="UTC" required></label>
+      </div>
+      <button>Create cafe</button>
+    </form>
+    <section id="workspace" hidden>
+      <div class="card">
+        <button id="signout" type="button" class="secondary" style="float:right">Sign out</button>
+        <h1 id="cafeName"></h1>
+        <p id="cafeDetails" class="muted"></p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h2>Menu</h2><ul id="catalog"></ul>
+          <form id="addItem">
+            <label>Item name<input name="name" required></label>
+            <label>Category<input name="category" value="Menu" required></label>
+            <label>Price in minor units<input name="price_minor" type="number" min="0" step="1" required></label>
+            <button>Add item</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Tables</h2><ul id="tables"></ul>
+          <form id="addTable">
+            <label>Table label<input name="label" required></label>
+            <label>Seats<input name="seats" type="number" min="1" max="100" value="2" required></label>
+            <button>Add table</button>
+          </form>
+        </div>
+      </div>
+      <p class="muted">This workspace is the tenant-safe setup foundation. Sales and existing Tea Amo operations have not moved here yet.</p>
+    </section>
+  </main>
+  <script type="module" src="/saas/app.js"></script>
+</body>
+</html>
